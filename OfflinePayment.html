@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DukaanSaathi - Offline QR Payment</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f7fb;
+            color: #102a43;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 240px;
+            height: 100vh;
+            background: #102a43;
+            color: white;
+            padding: 25px 15px;
+        }
+
+        .logo {
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 35px;
+        }
+
+        .logo span {
+            color: #60a5fa;
+        }
+
+        .menu a {
+            display: block;
+            padding: 14px 16px;
+            margin: 6px 0;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: 0.2s;
+        }
+
+        .menu a:hover,
+        .menu a.active {
+            background: #2563eb;
+        }
+
+        /* MAIN */
+        .main {
+            margin-left: 240px;
+            padding: 30px;
+        }
+
+        .header {
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 6px;
+        }
+
+        .header p {
+            color: #64748b;
+        }
+
+        /* GRID */
+        .payment-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 14px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+        }
+
+        .card h2 {
+            margin-bottom: 20px;
+            font-size: 21px;
+        }
+
+        /* FORM */
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: 600;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #2563eb;
+        }
+
+        button {
+            border: none;
+            border-radius: 8px;
+            padding: 12px 18px;
+            font-size: 15px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .primary-btn {
+            width: 100%;
+            background: #2563eb;
+            color: white;
+            margin-top: 5px;
+        }
+
+        .primary-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .secondary-btn {
+            background: #e2e8f0;
+            color: #102a43;
+        }
+
+        .success-btn {
+            width: 100%;
+            background: #16a34a;
+            color: white;
+            margin-top: 12px;
+        }
+
+        .success-btn:hover {
+            background: #15803d;
+        }
+
+        /* QR */
+        .qr-section {
+            text-align: center;
+        }
+
+        .qr-box {
+            width: 250px;
+            height: 250px;
+            border: 2px dashed #cbd5e1;
+            border-radius: 12px;
+            margin: 15px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: #f8fafc;
+        }
+
+        .qr-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .qr-placeholder {
+            color: #64748b;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .upi-id {
+            background: #eff6ff;
+            padding: 12px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-weight: bold;
+            word-break: break-all;
+        }
+
+        .amount-display {
+            font-size: 28px;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+
+        .info {
+            background: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 12px;
+            margin-top: 18px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        /* PAYMENT HISTORY */
+        .history {
+            margin-top: 25px;
+        }
+
+        .history-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .history-item:last-child {
+            border-bottom: none;
+        }
+
+        .paid {
+            color: #16a34a;
+            font-weight: bold;
+        }
+
+        .empty {
+            color: #64748b;
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* MOBILE */
+        @media (max-width: 850px) {
+
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 20px;
+            }
+
+            .payment-container {
+                grid-template-columns: 1fr;
+            }
+
+            .menu {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .menu a {
+                margin: 4px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+
+    <div class="logo">
+        Dukaan<span>Saathi</span>
+    </div>
+
+    <div class="menu">
+
+        <a href="#">Dashboard</a>
+
+        <a href="#">Products</a>
+
+        <a href="#">Billing</a>
+
+        <a href="#">Customers</a>
+
+        <a href="#">Udhaari</a>
+
+        <a href="#" class="active">
+            QR Payment
+        </a>
+
+        <a href="#">Reports</a>
+
+    </div>
+
+</div>
+
+
+<!-- MAIN -->
+<div class="main">
+
+    <div class="header">
+
+        <h1>Offline QR Payment</h1>
+
+        <p>
+            Accept UPI payments using your shop's QR code.
+        </p>
+
+    </div>
+
+
+    <div class="payment-container">
+
+
+        <!-- SHOP SETTINGS -->
+        <div class="card">
+
+            <h2>Shop Payment Setup</h2>
+
+
+            <div class="form-group">
+
+                <label>
+                    Shop Name
+                </label>
+
+                <input
+                    type="text"
+                    id="shopName"
+                    placeholder="Enter shop name"
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    UPI ID
+                </label>
+
+                <input
+                    type="text"
+                    id="upiId"
+                    placeholder="example@upi"
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Upload Your Shop QR
+                </label>
+
+                <input
+                    type="file"
+                    id="qrUpload"
+                    accept="image/*"
+                >
+
+            </div>
+
+
+            <button
+                class="primary-btn"
+                onclick="saveShopDetails()"
+            >
+                Save Payment Details
+            </button>
+
+
+            <div class="info">
+
+                <strong>Offline feature:</strong><br>
+
+                Your shop name, UPI ID and QR image are
+                stored locally in this browser.
+
+                They can be displayed even when the
+                DukaanSaathi frontend is offline.
+
+            </div>
+
+        </div>
+
+
+
+        <!-- PAYMENT -->
+        <div class="card qr-section">
+
+            <h2>Receive Payment</h2>
+
+
+            <div class="form-group">
+
+                <label>
+                    Customer Name
+                </label>
+
+                <input
+                    type="text"
+                    id="customerName"
+                    placeholder="Enter customer name"
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Amount (₹)
+                </label>
+
+                <input
+                    type="number"
+                    id="amount"
+                    placeholder="Enter amount"
+                    min="1"
+                    oninput="updateAmount()"
+                >
+
+            </div>
+
+
+            <div class="amount-display">
+
+                ₹<span id="displayAmount">0.00</span>
+
+            </div>
+
+
+            <div class="upi-id">
+
+                UPI ID:
+
+                <span id="displayUpi">
+                    Not configured
+                </span>
+
+            </div>
+
+
+            <div class="qr-box" id="qrBox">
+
+                <div class="qr-placeholder">
+
+                    Upload your shop QR code
+                    from the Payment Setup section.
+
+                </div>
+
+            </div>
+
+
+            <button
+                class="secondary-btn"
+                onclick="openUPI()"
+            >
+                Open UPI App
+            </button>
+
+
+            <button
+                class="success-btn"
+                onclick="confirmPayment()"
+            >
+                ✓ Mark Payment as Received
+            </button>
+
+
+            <div class="info">
+
+                ⚠️ This button only records a manual
+                confirmation.
+
+                DukaanSaathi does not automatically verify
+                whether money actually reached the bank.
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- HISTORY -->
+
+    <div class="card history">
+
+        <h2>Recent Payments</h2>
+
+        <div id="paymentHistory">
+
+            <div class="empty">
+                No payments recorded yet.
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<script>
+
+    /*
+       LOAD SAVED SHOP DETAILS
+    */
+
+    window.onload = function () {
+
+        const savedShop =
+            localStorage.getItem("dukaanShopName");
+
+        const savedUpi =
+            localStorage.getItem("dukaanUpiId");
+
+        const savedQR =
+            localStorage.getItem("dukaanShopQR");
+
+
+        if (savedShop) {
+
+            document.getElementById("shopName").value =
+                savedShop;
+
+        }
+
+
+        if (savedUpi) {
+
+            document.getElementById("upiId").value =
+                savedUpi;
+
+            document.getElementById("displayUpi").textContent =
+                savedUpi;
+
+        }
+
+
+        if (savedQR) {
+
+            displayQR(savedQR);
+
+        }
+
+
+        loadPaymentHistory();
+
+    };
+
+
+
+    /*
+       SAVE SHOP DETAILS
+    */
+
+    function saveShopDetails() {
+
+        const shopName =
+            document.getElementById("shopName").value.trim();
+
+        const upiId =
+            document.getElementById("upiId").value.trim();
+
+        const qrFile =
+            document.getElementById("qrUpload").files[0];
+
+
+        if (!shopName) {
+
+            alert("Please enter shop name.");
+
+            return;
+
+        }
+
+
+        if (!upiId) {
+
+            alert("Please enter UPI ID.");
+
+            return;
+
+        }
+
+
+        localStorage.setItem(
+            "dukaanShopName",
+            shopName
+        );
+
+
+        localStorage.setItem(
+            "dukaanUpiId",
+            upiId
+        );
+
+
+        document.getElementById("displayUpi").textContent =
+            upiId;
+
+
+        if (qrFile) {
+
+            const reader =
+                new FileReader();
+
+
+            reader.onload = function (event) {
+
+                localStorage.setItem(
+                    "dukaanShopQR",
+                    event.target.result
+                );
+
+
+                displayQR(event.target.result);
+
+
+                alert(
+                    "Payment details saved successfully!"
+                );
+
+            };
+
+
+            reader.readAsDataURL(qrFile);
+
+        } else {
+
+            alert(
+                "Payment details saved. You can upload the QR later."
+            );
+
+        }
+
+    }
+
+
+
+    /*
+       DISPLAY QR
+    */
+
+    function displayQR(imageData) {
+
+        const qrBox =
+            document.getElementById("qrBox");
+
+
+        qrBox.innerHTML = "";
+
+
+        const image =
+            document.createElement("img");
+
+
+        image.src = imageData;
+
+
+        image.alt =
+            "Shop UPI QR Code";
+
+
+        qrBox.appendChild(image);
+
+    }
+
+
+
+    /*
+       UPDATE AMOUNT
+    */
+
+    function updateAmount() {
+
+        const amount =
+            parseFloat(
+                document.getElementById("amount").value
+            );
+
+
+        if (isNaN(amount)) {
+
+            document.getElementById(
+                "displayAmount"
+            ).textContent = "0.00";
+
+            return;
+
+        }
+
+
+        document.getElementById(
+            "displayAmount"
+        ).textContent =
+            amount.toFixed(2);
+
+    }
+
+
+
+    /*
+       OPEN UPI APP
+    */
+
+    function openUPI() {
+
+        const upiId =
+            localStorage.getItem("dukaanUpiId");
+
+
+        const shopName =
+            localStorage.getItem("dukaanShopName") ||
+            "DukaanSaathi Shop";
+
+
+        const amount =
+            document.getElementById("amount").value;
+
+
+        if (!upiId) {
+
+            alert(
+                "Please configure your UPI ID first."
+            );
+
+            return;
+
+        }
+
+
+        if (!amount || Number(amount) <= 0) {
+
+            alert(
+                "Please enter a valid amount."
+            );
+
+            return;
+
+        }
+
+
+        const upiLink =
+            "upi://pay?" +
+            "pa=" + encodeURIComponent(upiId) +
+            "&pn=" + encodeURIComponent(shopName) +
+            "&am=" + encodeURIComponent(amount) +
+            "&cu=INR";
+
+
+        window.location.href = upiLink;
+
+    }
+
+
+
+    /*
+       CONFIRM PAYMENT
+    */
+
+    function confirmPayment() {
+
+        const customerName =
+            document.getElementById(
+                "customerName"
+            ).value.trim();
+
+
+        const amount =
+            parseFloat(
+                document.getElementById("amount").value
+            );
+
+
+        if (!customerName) {
+
+            alert(
+                "Please enter customer name."
+            );
+
+            return;
+
+        }
+
+
+        if (!amount || amount <= 0) {
+
+            alert(
+                "Please enter a valid amount."
+            );
+
+            return;
+
+        }
+
+
+        const confirmation =
+            confirm(
+                "Have you actually received ₹" +
+                amount.toFixed(2) +
+                " from " +
+                customerName +
+                "?"
+            );
+
+
+        if (!confirmation) {
+
+            return;
+
+        }
+
+
+        const payments =
+            JSON.parse(
+                localStorage.getItem(
+                    "dukaanPayments"
+                ) || "[]"
+            );
+
+
+        const payment = {
+
+            customer:
+                customerName,
+
+            amount:
+                amount,
+
+            date:
+                new Date().toLocaleString(),
+
+            status:
+                "Paid"
+
+        };
+
+
+        payments.unshift(payment);
+
+
+        localStorage.setItem(
+            "dukaanPayments",
+            JSON.stringify(payments)
+        );
+
+
+        alert(
+            "Payment recorded successfully!"
+        );
+
+
+        document.getElementById(
+            "customerName"
+        ).value = "";
+
+
+        document.getElementById(
+            "amount"
+        ).value = "";
+
+
+        document.getElementById(
+            "displayAmount"
+        ).textContent = "0.00";
+
+
+        loadPaymentHistory();
+
+    }
+
+
+
+    /*
+       LOAD PAYMENT HISTORY
+    */
+
+    function loadPaymentHistory() {
+
+        const payments =
+            JSON.parse(
+                localStorage.getItem(
+                    "dukaanPayments"
+                ) || "[]"
+            );
+
+
+        const container =
+            document.getElementById(
+                "paymentHistory"
+            );
+
+
+        if (payments.length === 0) {
+
+            container.innerHTML = `
+                <div class="empty">
+                    No payments recorded yet.
+                </div>
+            `;
+
+            return;
+
+        }
+
+
+        container.innerHTML = "";
+
+
+        payments.forEach(function(payment) {
+
+            const item =
+                document.createElement("div");
+
+
+            item.className =
+                "history-item";
+
+
+            item.innerHTML = `
+
+                <div>
+
+                    <strong>
+                        ${escapeHTML(payment.customer)}
+                    </strong>
+
+                    <br>
+
+                    <small>
+                        ${escapeHTML(payment.date)}
+                    </small>
+
+                </div>
+
+                <div>
+
+                    <strong>
+                        ₹${Number(payment.amount).toFixed(2)}
+                    </strong>
+
+                    <br>
+
+                    <span class="paid">
+                        ✓ ${payment.status}
+                    </span>
+
+                </div>
+
+            `;
+
+
+            container.appendChild(item);
+
+        });
+
+    }
+
+
+
+    /*
+       BASIC HTML ESCAPING
+    */
+
+    function escapeHTML(text) {
+
+        return String(text)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#039;");
+
+    }
+
+</script>
+
+</body>
+</html>

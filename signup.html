@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>DukaanSaathi - Sign Up</title>
+
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+
+        body {
+
+            min-height: 100vh;
+
+            background: #f4f7fb;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            color: #172033;
+
+            padding: 20px;
+
+        }
+
+
+        .container {
+
+            width: 100%;
+
+            max-width: 1050px;
+
+            background: white;
+
+            border-radius: 20px;
+
+            overflow: hidden;
+
+            box-shadow:
+                0 10px 35px rgba(0,0,0,0.10);
+
+            display: flex;
+
+        }
+
+
+        /* LEFT */
+
+        .left {
+
+            width: 42%;
+
+            background: #102a43;
+
+            color: white;
+
+            padding: 55px 45px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: center;
+
+        }
+
+
+        .logo {
+
+            font-size: 32px;
+
+            font-weight: bold;
+
+            margin-bottom: 20px;
+
+        }
+
+
+        .logo span {
+
+            color: #3b82f6;
+
+        }
+
+
+        .left h1 {
+
+            font-size: 36px;
+
+            line-height: 1.2;
+
+            margin-bottom: 18px;
+
+        }
+
+
+        .left p {
+
+            color: #dbeafe;
+
+            line-height: 1.7;
+
+            font-size: 15px;
+
+        }
+
+
+        /* RIGHT */
+
+        .right {
+
+            width: 58%;
+
+            padding: 45px 60px;
+
+        }
+
+
+        .right h2 {
+
+            color: #102a43;
+
+            font-size: 30px;
+
+            margin-bottom: 7px;
+
+        }
+
+
+        .subtitle {
+
+            color: #718096;
+
+            font-size: 14px;
+
+            margin-bottom: 25px;
+
+        }
+
+
+        .form-row {
+
+            display: flex;
+
+            gap: 15px;
+
+        }
+
+
+        .form-group {
+
+            margin-bottom: 17px;
+
+            flex: 1;
+
+        }
+
+
+        label {
+
+            display: block;
+
+            margin-bottom: 7px;
+
+            font-size: 13px;
+
+            font-weight: 600;
+
+            color: #334155;
+
+        }
+
+
+        input {
+
+            width: 100%;
+
+            padding: 13px;
+
+            border: 1px solid #d9e2ec;
+
+            border-radius: 9px;
+
+            outline: none;
+
+            font-size: 14px;
+
+        }
+
+
+        input:focus {
+
+            border-color: #3b82f6;
+
+            box-shadow:
+                0 0 0 3px rgba(59,130,246,0.1);
+
+        }
+
+
+        .password-wrapper {
+
+            position: relative;
+
+        }
+
+
+        .password-wrapper input {
+
+            padding-right: 45px;
+
+        }
+
+
+        .show-password {
+
+            position: absolute;
+
+            right: 13px;
+
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            border: none;
+
+            background: transparent;
+
+            cursor: pointer;
+
+        }
+
+
+        .terms {
+
+            font-size: 12px;
+
+            color: #64748b;
+
+            margin-bottom: 20px;
+
+            line-height: 1.5;
+
+        }
+
+
+        .terms input {
+
+            width: auto;
+
+            margin-right: 6px;
+
+        }
+
+
+        .signup-btn {
+
+            width: 100%;
+
+            padding: 14px;
+
+            background: #2563eb;
+
+            color: white;
+
+            border: none;
+
+            border-radius: 9px;
+
+            font-size: 15px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+        }
+
+
+        .signup-btn:hover {
+
+            background: #1d4ed8;
+
+        }
+
+
+        .message {
+
+            display: none;
+
+            margin-top: 12px;
+
+            padding: 10px;
+
+            border-radius: 8px;
+
+            text-align: center;
+
+            font-size: 13px;
+
+        }
+
+
+        .login-text {
+
+            text-align: center;
+
+            margin-top: 20px;
+
+            font-size: 14px;
+
+            color: #64748b;
+
+        }
+
+
+        .login-text a {
+
+            color: #2563eb;
+
+            text-decoration: none;
+
+            font-weight: bold;
+
+        }
+
+
+        @media (max-width: 750px) {
+
+            .container {
+
+                flex-direction: column;
+
+            }
+
+
+            .left {
+
+                width: 100%;
+
+                padding: 30px;
+
+            }
+
+
+            .left h1 {
+
+                font-size: 27px;
+
+            }
+
+
+            .right {
+
+                width: 100%;
+
+                padding: 35px 30px;
+
+            }
+
+
+            .form-row {
+
+                flex-direction: column;
+
+                gap: 0;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+    <!-- LEFT -->
+
+    <div class="left">
+
+        <div class="logo">
+
+            Dukaan<span>Saathi</span>
+
+        </div>
+
+
+        <h1>
+
+            Start Managing<br>
+
+            Your Shop Smarter
+
+        </h1>
+
+
+        <p>
+
+            Create your DukaanSaathi account and
+
+            simplify your shop management,
+
+            customer payments and Udhaari tracking.
+
+        </p>
+
+    </div>
+
+
+
+    <!-- RIGHT -->
+
+    <div class="right">
+
+        <h2>Create Account</h2>
+
+        <p class="subtitle">
+
+            Register your shop with DukaanSaathi
+
+        </p>
+
+
+        <form id="signupForm">
+
+
+            <div class="form-row">
+
+
+                <div class="form-group">
+
+                    <label>Shopkeeper Name</label>
+
+                    <input
+                        type="text"
+                        id="ownerName"
+                        placeholder="Enter your name"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Shop Name</label>
+
+                    <input
+                        type="text"
+                        id="shopName"
+                        placeholder="Enter shop name"
+                        required
+                    >
+
+                </div>
+
+
+            </div>
+
+
+
+            <div class="form-group">
+
+                <label>Mobile Number</label>
+
+                <input
+                    type="tel"
+                    id="mobile"
+                    placeholder="10-digit mobile number"
+                    maxlength="10"
+                    required
+                >
+
+            </div>
+
+
+
+            <div class="form-group">
+
+                <label>Email Address</label>
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter email address"
+                    required
+                >
+
+            </div>
+
+
+
+            <div class="form-group">
+
+                <label>Password</label>
+
+                <div class="password-wrapper">
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Create password"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="show-password"
+                        onclick="togglePassword('password')">
+                        👁️
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="form-group">
+
+                <label>Confirm Password</label>
+
+                <div class="password-wrapper">
+
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        placeholder="Confirm password"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="show-password"
+                        onclick="togglePassword('confirmPassword')">
+                        👁️
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="terms">
+
+                <label>
+
+                    <input
+                        type="checkbox"
+                        id="terms"
+                        required
+                    >
+
+                    I agree to the DukaanSaathi terms
+                    and conditions.
+
+                </label>
+
+            </div>
+
+
+
+            <button
+                type="submit"
+                class="signup-btn">
+
+                Create Account
+
+            </button>
+
+
+            <div
+                id="message"
+                class="message">
+            </div>
+
+
+        </form>
+
+
+
+        <div class="login-text">
+
+            Already have an account?
+
+            <a href="login.html">
+
+                Login
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<script>
+
+
+function togglePassword(id) {
+
+    const field =
+        document.getElementById(id);
+
+    if (field.type === "password") {
+
+        field.type = "text";
+
+    } else {
+
+        field.type = "password";
+
+    }
+
+}
+
+
+
+document
+.getElementById("signupForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+
+    const password =
+        document.getElementById("password").value;
+
+    const confirmPassword =
+        document.getElementById("confirmPassword").value;
+
+    const mobile =
+        document.getElementById("mobile").value;
+
+
+    const message =
+        document.getElementById("message");
+
+
+    if (mobile.length !== 10 ||
+        !/^[0-9]+$/.test(mobile)) {
+
+        message.style.display = "block";
+
+        message.style.background = "#fee2e2";
+
+        message.style.color = "#b91c1c";
+
+        message.innerText =
+            "Please enter a valid 10-digit mobile number.";
+
+        return;
+
+    }
+
+
+    if (password.length < 6) {
+
+        message.style.display = "block";
+
+        message.style.background = "#fee2e2";
+
+        message.style.color = "#b91c1c";
+
+        message.innerText =
+            "Password must contain at least 6 characters.";
+
+        return;
+
+    }
+
+
+    if (password !== confirmPassword) {
+
+        message.style.display = "block";
+
+        message.style.background = "#fee2e2";
+
+        message.style.color = "#b91c1c";
+
+        message.innerText =
+            "Passwords do not match.";
+
+        return;
+
+    }
+
+
+    message.style.display = "block";
+
+    message.style.background = "#dcfce7";
+
+    message.style.color = "#15803d";
+
+    message.innerText =
+        "Account details submitted successfully.";
+
+
+    /*
+       FRONTEND DEMO ONLY
+
+       Your friend will connect this form
+       with the Spring Boot + MongoDB
+       signup API.
+    */
+
+});
+
+
+</script>
+
+
+</body>
+
+</html>
